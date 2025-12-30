@@ -31,22 +31,43 @@ const Home = () => {
           (다크모드에서 새로고침해도 플래시 없이 다크모드 그대로)
         </Text.Body16>
         <Text.M12 className="text-gray-700">메인 작업하실 때는 지우고 작업해주세요.</Text.M12>
+
         <Select.Root>
-          <Select.Trigger placeholder="플레이스홀더"></Select.Trigger>
+          <Select.Trigger placeholder="카테고리를 선택해 주세요"></Select.Trigger>
           <Select.Content>
-            <Select.Item value="apple"></Select.Item>
-            <Select.Item value="banana"></Select.Item>
-            <Select.Item value="grape"></Select.Item>
+            <Select.Item value="apple">apple</Select.Item>
+            <Select.Item value="banana">banana</Select.Item>
+            <Select.Item value="grape" disabled>
+              grape
+            </Select.Item>
           </Select.Content>
         </Select.Root>
 
         <Select.Root value={value} onValueChange={(val) => setvalue(val)}>
           <Select.Trigger placeholder="플레이스홀더"></Select.Trigger>
           <Select.Content>
-            <Select.Item value="apple"></Select.Item>
-            <Select.Item value="banana"></Select.Item>
+            <Select.Item value="apple">apple</Select.Item>
+            <Select.Item value="banana">banana</Select.Item>
           </Select.Content>
         </Select.Root>
+
+        <div className="flex items-center gap-1">
+          <Select.Root>
+            <Select.Trigger placeholder="0:00"></Select.Trigger>
+            <Select.Content>
+              <Select.Item value="apple">apple</Select.Item>
+              <Select.Item value="banana">banana</Select.Item>
+            </Select.Content>
+          </Select.Root>
+          -
+          <Select.Root>
+            <Select.Trigger placeholder="0:00"></Select.Trigger>
+            <Select.Content>
+              <Select.Item value="apple">apple</Select.Item>
+              <Select.Item value="banana">banana</Select.Item>
+            </Select.Content>
+          </Select.Root>
+        </div>
       </div>
     </main>
   );

@@ -1,27 +1,24 @@
 'use client';
+import { cn } from '@/shared/lib/cn';
+
+import { styles } from './Select.styles';
 import { SelectTriggerProps } from './Select.types';
 import { useSelectContext } from './SelectContext';
 export const SelectTrigger = ({ className, placeholder }: SelectTriggerProps) => {
   const { value, open, triggerRef, onOpenChange, disabled } = useSelectContext();
-
+  const slots = styles({ isOpen: open });
   return (
     <button
       ref={triggerRef}
       type="button"
+      aria-expanded={open}
       disabled={disabled}
       onClick={() => onOpenChange(!open)}
-      className={`relative flex h-12 w-full items-center justify-between rounded-full border border-gray-200 
-        bg-white px-6 py-3 text-sm transition-all focus:border-blue-500 
-        disabled:bg-gray-50 disabled:cursor-not-allowed ${className}`}
+      className={cn(slots.trigger(), className)}
     >
-      <span className={value ? 'text-gray-900' : 'text-gray-400'}>{value || placeholder}</span>
+      <span className={value ? slots.value() : slots.placeholder()}>{value || placeholder}</span>
 
-      <svg
-        className={`h-4 w-4 text-gray-400 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
+      <svg className={slots.icon()} fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
       </svg>
     </button>

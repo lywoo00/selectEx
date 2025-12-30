@@ -7,7 +7,6 @@ export interface SelectContextValue {
   onValueChange: (value: string) => void;
   onOpenChange: (open: boolean) => void;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
-  // placeHolder?: string;
 }
 
 export interface SelectRootProps {
@@ -31,6 +30,7 @@ export interface SelectContentProps {
 }
 
 export interface SelectItemProps {
+  children: ReactNode;
   value: string;
   disabled?: boolean;
 }

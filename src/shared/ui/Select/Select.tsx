@@ -1,6 +1,9 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
 
+import { cn } from '@/shared/lib/cn';
+
+import { styles } from './Select.styles';
 import { SelectRootProps } from './Select.types';
 import { SelectContext } from './SelectContext';
 
@@ -17,6 +20,7 @@ const Select = ({
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const slots = styles();
 
   // 제어컴포넌트 확인
   const isControlled = controlledValue !== undefined;
@@ -60,7 +64,7 @@ const Select = ({
         triggerRef,
       }}
     >
-      <div className="relative inline-block w-full">{children}</div>
+      <div className={cn(slots.base())}>{children}</div>
     </SelectContext.Provider>
   );
 };
