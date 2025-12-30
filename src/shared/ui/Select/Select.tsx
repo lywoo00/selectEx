@@ -1,10 +1,10 @@
 'use client';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
 import { SelectRootProps } from './Select.types';
 import { SelectContext } from './SelectContext';
 
-export const Select = ({
+const Select = ({
   children,
   value: controlledValue,
   defaultValue = '',
@@ -18,6 +18,7 @@ export const Select = ({
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
+  // 제어컴포넌트 확인
   const isControlled = controlledValue !== undefined;
   const isOpenControlled = controlledOpen !== undefined;
 
@@ -33,7 +34,20 @@ export const Select = ({
   const handleValueChange = (newValue: string) => {
     if (!isControlled) setUncontrolledValue(newValue);
     onValueChange?.(newValue);
+    handleOpenChange(false);
   };
+
+  /* 외부 클릭시 닫힘 함수 */
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (e: MouseEvent) => {
+      if (triggerRef.current && !triggerRef.current.contains(e.target as Node)) {
+        handleOpenChange(false);
+      }
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [open, handleOpenChange]);
 
   return (
     <SelectContext.Provider
@@ -46,7 +60,9 @@ export const Select = ({
         triggerRef,
       }}
     >
-      {children}
+      <div className="relative inline-block w-full">{children}</div>
     </SelectContext.Provider>
   );
 };
+
+export default Select;

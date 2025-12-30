@@ -7,11 +7,7 @@ export interface SelectContextValue {
   onValueChange: (value: string) => void;
   onOpenChange: (open: boolean) => void;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
-}
-
-export interface SelectContentProps {
-  children: ReactNode;
-  className?: string;
+  // placeHolder?: string;
 }
 
 export interface SelectRootProps {
@@ -22,5 +18,19 @@ export interface SelectRootProps {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  disabled?: boolean;
+}
+
+export interface SelectTriggerProps {
+  className?: string;
+  placeholder?: string;
+}
+
+export interface SelectContentProps {
+  children: ReactNode;
+}
+
+export interface SelectItemProps {
+  value: string;
   disabled?: boolean;
 }
