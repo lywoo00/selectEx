@@ -1,5 +1,10 @@
+import { LocationEntity } from '@/entities/location/model/types';
 import Text from '@/shared/ui/Text';
-
+import { LocationMap } from '@/widgets/detail/LocationMap';
+const mockLocationData: LocationEntity = {
+  address: '경기 의정부시 본원로 39',
+  placeName: '유진이네',
+};
 const Home = () => {
   return (
     <main className="flex min-h-screen items-center justify-center bg-gray-50 px-6 py-16 text-gray-900">
@@ -26,6 +31,7 @@ const Home = () => {
           (다크모드에서 새로고침해도 플래시 없이 다크모드 그대로)
         </Text.Body16>
         <Text.M12 className="text-gray-700">메인 작업하실 때는 지우고 작업해주세요.</Text.M12>
+        <LocationMap location={mockLocationData} size="sm" />
       </div>
     </main>
   );
