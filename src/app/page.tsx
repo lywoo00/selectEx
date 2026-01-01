@@ -1,9 +1,16 @@
 import Text from '@/shared/ui/Text';
+import { ActivityGallery } from '@/widgets/detail/ActivityGallery';
+
+const mockActivity = {
+  subImageUrls: ['/sub1.png', '/sub2.png', '/sub3.png'],
+};
 
 const Home = () => {
   return (
     <main className="flex min-h-screen items-center justify-center bg-gray-50 px-6 py-16 text-gray-900">
       <div className="flex w-full max-w-3xl flex-col gap-6 rounded-2xl bg-white p-10 shadow-sm">
+        <ActivityGallery subImageUrls={mockActivity.subImageUrls} />
+
         <div className="flex items-center justify-between gap-4">
           <div>
             <Text.B20 className="text-primary">{'<Text.B14>'}</Text.B20>
