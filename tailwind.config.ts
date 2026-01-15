@@ -23,11 +23,23 @@ const config: Config = {
         },
         primary: {
           100: 'rgb(var(--color-primary-100) / <alpha-value>)',
+          200: 'rgb(var(--color-primary-200) / <alpha-value>)',
+          500: 'rgb(var(--color-primary-500) / <alpha-value>)',
           DEFAULT: 'rgb(var(--color-primary) / <alpha-value>)',
         },
         red: {
           DEFAULT: 'rgb(var(--color-red) / <alpha-value>)',
         },
+      },
+      fontFamily: {
+        sans: [
+          'var(--font-pretendard)',
+          'Pretendard',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'sans-serif',
+        ],
       },
     },
   },
