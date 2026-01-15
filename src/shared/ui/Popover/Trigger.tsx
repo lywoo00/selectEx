@@ -1,3 +1,4 @@
+'use client'; // 추가
 import React from 'react';
 
 import { cn } from '@/shared/lib/cn';
